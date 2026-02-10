@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loading…</title>
+  <link rel="stylesheet" href="css.css" />
+</head>
+<body>
+  <div id="bg"></div>
+
+  <audio id="bgm" preload="auto" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    <source src="music.ogg" type="audio/ogg">
+  </audio>
+
+  <div id="enableAudio">
+    <button id="enableAudioBtn">Click to enable music</button>
+  </div>
+
+  <script>
+    const audio = document.getElementById("bgm");
+    const overlay = document.getElementById("enableAudio");
+    const btn = document.getElementById("enableAudioBtn");
+
+    audio.volume = 0.35;
+
+    async function tryPlay() {
+      try {
+        await audio.play();
+        overlay.style.display = "none";
+      } catch (e) {
+        overlay.style.display = "flex";
+      }
+    }
+
+    window.addEventListener("load", () => {
+      tryPlay();
+    });
+
+    btn.addEventListener("click", () => {
+      tryPlay();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key.toLowerCase() === "m") {
+        audio.muted = !audio.muted;
+      }
+    });
+  </script>
+</body>
+</html>
